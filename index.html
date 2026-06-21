@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THANOXx_230 MODS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --primary-green: #00ff41;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            cursor: none; /* Hide default cursor for Ghost Cursor */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Selection */
+        ::selection {
+            background-color: #00ff41;
+            color: #000;
+        }
+
+        /* Green Lightning Effect */
+        .lightning-border {
+            position: relative;
+        }
+        .lightning-border::before {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, transparent, #00ff41, transparent);
+            z-index: -1;
+            filter: blur(8px);
+            animation: lightning 2s linear infinite;
+            border-radius: inherit;
+        }
+
+        @keyframes lightning {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; box-shadow: 0 0 20px #00ff41; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Ghost Cursor */
+        .ghost-cursor {
+            width: 20px;
+            height: 20px;
+            background: rgba(0, 255, 65, 0.6);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 15px #00ff41;
+            transform: translate(-50%, -50%);
+            transition: top 0.05s linear, left 0.05s linear;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00ff41; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-green-500 selection:text-black">
+
+    <!-- Ghost Cursor Element -->
+    <div class="ghost-cursor" id="cursor"></div>
+
+    <!-- Navbar -->
+    <header class="border-b border-green-900/50 p-4 sticky top-0 bg-black/80 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 drop-shadow-[0_0_10px_rgba(0,255,65,0.8)]">
+                THANOXx_230 MODS
+            </h1>
+            <nav class="space-x-4">
+                <button class="px-4 py-2 bg-green-600 hover:bg-green-500 text-black font-bold rounded lightning-border transition-colors">
+                    Google Sign-In
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto p-4 space-y-12 w-full mt-6">
+        
+        <!-- Mod of the Week Hero Section -->
+        <section class="relative w-full h-[400px] flex items-center justify-center bg-gray-900 border border-green-500 rounded-xl overflow-hidden lightning-border">
+            <!-- Background Image Placeholder (Can be an actual image later) -->
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/90 z-10"></div>
+            <div class="relative z-20 text-center space-y-4">
+                <h2 class="text-xl text-green-400 font-mono tracking-widest">⚡ MOD OF THE WEEK ⚡</h2>
+                <h1 class="text-5xl font-black text-white drop-shadow-lg">Ultimate Survival Overhaul</h1>
+                <p class="text-gray-300 text-lg">By EpicModder99</p>
+                <button class="mt-6 px-8 py-3 bg-green-600 hover:bg-green-500 text-black font-bold rounded-full shadow-[0_0_20px_#00ff41] transition-transform hover:scale-105">
+                    Download Now (45,230 DLs)
+                </button>
+            </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <div class="flex flex-col md:flex-row justify-between items-center bg-[#0a0a0a] p-4 rounded-lg border border-gray-800 gap-4">
+            <div class="flex space-x-2 bg-black p-1 rounded-md border border-gray-800">
+                <button class="px-6 py-2 rounded bg-green-600 text-black font-semibold">Java Edition</button>
+                <button class="px-6 py-2 rounded text-gray-400 hover:text-white transition">Bedrock Edition</button>
+            </div>
+            <input type="text" placeholder="Search mods..." class="bg-black border border-gray-700 text-white px-4 py-2 rounded-md focus:outline-none focus:border-green-500 w-full md:w-64">
+        </div>
+
+        <!-- Main Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- Mod Cards Section (Col-Span-3) -->
+            <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="mod-container">
+                
+                <!-- Single Mod Card -->
+                <div class="bg-[#0a0a0a] border border-green-900/40 rounded-lg shadow-lg hover:shadow-[0_0_15px_rgba(0,255,65,0.2)] transition-all flex flex-col overflow-hidden group">
+                    <!-- 3D Viewer Placeholder / Image -->
+                    <div class="h-48 bg-[#111] flex items-center justify-center border-b border-green-900/30 text-gray-500 font-mono group-hover:bg-[#1a1a1a] transition-colors relative">
+                        <span class="z-10">[ 3D Model Canvas ]</span>
+                        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                    </div>
+                    <!-- Card Details -->
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-3">
+                        <div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-xl font-bold text-white truncate">Better PvP Core</h3>
+                                <span class="text-xs bg-gray-800 px-2 py-1 rounded border border-gray-700 text-green-400">1.20.1</span>
+                            </div>
+                            <p class="text-sm text-gray-400">By JJK_Fanboy</p>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500 font-mono border-t border-gray-800 pt-3">
+                            <span>⬇ 12.5k</span>
+                            <span>👁 40k</span>
+                            <span>2.4 MB</span>
+                        </div>
+                        <button class="w-full py-2 mt-2 bg-gray-800 hover:bg-green-600 hover:text-black transition border border-gray-700 rounded text-sm font-semibold">
+                            Download .jar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Another Mod Card -->
+                <div class="bg-[#0a0a0a] border border-green-900/40 rounded-lg shadow-lg hover:shadow-[0_0_15px_rgba(0,255,65,0.2)] transition-all flex flex-col overflow-hidden group">
+                    <div class="h-48 bg-[#111] flex items-center justify-center border-b border-green-900/30 text-gray-500 font-mono group-hover:bg-[#1a1a1a] transition-colors relative">
+                        <span class="z-10">[ No Model Detected ]</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-3">
+                        <div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-xl font-bold text-white truncate">Gojo Domain Mod</h3>
+                                <span class="text-xs bg-gray-800 px-2 py-1 rounded border border-gray-700 text-green-400">1.19.4</span>
+                            </div>
+                            <p class="text-sm text-gray-400">By SorcererSupreme</p>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500 font-mono border-t border-gray-800 pt-3">
+                            <span>⬇ 8.9k</span>
+                            <span>👁 21k</span>
+                            <span>15.2 MB</span>
+                        </div>
+                        <button class="w-full py-2 mt-2 bg-gray-800 hover:bg-green-600 hover:text-black transition border border-gray-700 rounded text-sm font-semibold">
+                            Download .zip
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Top 10 Leaderboard Section (Col-Span-1) -->
+            <aside class="md:col-span-1 bg-[#050505] border border-green-900 rounded-lg p-5 h-fit shadow-[0_0_10px_rgba(0,255,65,0.05)]">
+                <h3 class="text-lg font-bold text-green-400 border-b border-green-900 pb-3 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    Top 10 Downloads
+                </h3>
+                <ol class="space-y-4">
+                    <li class="flex justify-between items-center text-sm border-b border-gray-900 pb-2">
+                        <span class="text-gray-200 truncate pr-2"><strong class="text-green-500">#1</strong> Ultimate Survival Overhaul</span>
+                        <span class="text-xs text-gray-500 font-mono">45.2k</span>
+                    </li>
+                    <li class="flex justify-between items-center text-sm border-b border-gray-900 pb-2">
+                        <span class="text-gray-200 truncate pr-2"><strong class="text-green-500">#2</strong> Better PvP Core</span>
+                        <span class="text-xs text-gray-500 font-mono">12.5k</span>
+                    </li>
+                    <li class="flex justify-between items-center text-sm border-b border-gray-900 pb-2">
+                        <span class="text-gray-200 truncate pr-2"><strong class="text-green-500">#3</strong> Gojo Domain Mod</span>
+                        <span class="text-xs text-gray-500 font-mono">8.9k</span>
+                    </li>
+                    <!-- Empty State for the rest of the list for DB reality simulation -->
+                    <li class="text-xs text-gray-600 italic mt-4 text-center">Fetching more from database...</li>
+                </ol>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-green-900/50 p-8 text-center mt-12 bg-[#020202]">
+        <p class="text-green-500/60 font-mono tracking-widest text-sm uppercase">Mod as you wish</p>
+    </footer>
+
+    <!-- Ghost Cursor Script -->
+    <script>
+        const cursor = document.getElementById('cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Add a slight click animation to the cursor
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            cursor.style.backgroundColor = '#ffffff';
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursor.style.backgroundColor = 'rgba(0, 255, 65, 0.6)';
+        });
+    </script>
+</body>
+  </html>
+
